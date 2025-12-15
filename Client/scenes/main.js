@@ -92,6 +92,7 @@ const TIMERS = {
     RESPAWN_DELAY: 2000,
     SPIKE_ALPHA_RESET: 5000,
     WIN_SCENE_DELAY: 3000,
+    COYOTE_TIME: 150, // Time in ms after leaving ground where jump is still allowed
 };
 
 // Constants - Cloud animation
@@ -205,6 +206,7 @@ export default class Main extends Scene {
         this.finishX = 0; // Will be set when finish line is created
         this.lastNetworkUpdate = 0; // Throttle network updates
         this.networkUpdateRate = 16; // Update network every 16ms (60 times per second)
+        this.lastGroundedTime = 0; // Track when player was last on ground (for coyote time)
     }
     
     /**
@@ -570,11 +572,20 @@ export default class Main extends Scene {
     }
 
     /**
-     * Helper function to check if player is grounded
+     * Helper function to check if player is grounded (includes coyote time)
      * @returns {Boolean}
      */
     isGrounded() {
-        return this.player.body.onFloor() || this.effects.onPlatform;
+        const actuallyGrounded = this.player.body.onFloor() || this.effects.onPlatform;
+
+        // Update last grounded time if currently on ground
+        if (actuallyGrounded) {
+            this.lastGroundedTime = this.time.now;
+        }
+
+        // Allow jump if actually grounded OR within coyote time window
+        const timeSinceGrounded = this.time.now - this.lastGroundedTime;
+        return actuallyGrounded || timeSinceGrounded < TIMERS.COYOTE_TIME;
     }
 
     /**
