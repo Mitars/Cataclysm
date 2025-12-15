@@ -119,10 +119,10 @@ const UI = {
 
 // Constants - Messages
 const MESSAGES = {
-    FISH: 'poisson !!',
-    CHOCOLATE: 'Beurk chocolat !!',
-    CUCUMBER: 'Aaaaaaah un concombre !!',
-    BIRD: 'Je voooole !!',
+    FISH: 'FISH!! I am speed!!',
+    CHOCOLATE: 'Berk chocolate !! I\'m sick!!',
+    CUCUMBER: 'OMG a Cucumber!! I\'m afraid!!',
+    BIRD: 'BIRD!! I\'m flying!!',
     EMPTY: '',
     CONNECTION_ERROR: 'Connection error. Retrying...',
     DISCONNECTED: 'Disconnected from server',
@@ -390,7 +390,7 @@ export default class Main extends Scene {
         this.audios.effect.flute  = this.sound.add('effect:flute', { volume: AUDIO_VOLUME.FLUTE });
         this.audios.effect.twang  = this.sound.add('effect:twang', { volume: AUDIO_VOLUME.TWANG });
 
-        this.audios.music.default = this.sound.add('music:default', { volume: AUDIO_VOLUME.MUSIC_DEFAULT }).play();
+        this.audios.music.default = this.sound.add('music:default', { volume: AUDIO_VOLUME.MUSIC_DEFAULT, loop: true }).play();
     }
 
     /**
